@@ -1,0 +1,5 @@
+Initial release of Huda App:
+- Offline prayer times and adhan notifications
+- Full 30 Juz Qur'an with offline murattal audio
+- Qibla compass
+- In-app updates from GitHub Releases
