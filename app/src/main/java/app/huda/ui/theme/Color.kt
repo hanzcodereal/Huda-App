@@ -105,11 +105,21 @@ fun HudaAppTheme(
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = HudaTypography,
-        content = content
+    val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+    val cappedDensity = androidx.compose.ui.unit.Density(
+        density = baseDensity.density,
+        fontScale = baseDensity.fontScale.coerceIn(0.85f, 1.3f)
     )
+
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides cappedDensity
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = HudaTypography,
+            content = content
+        )
+    }
 }
 
 @Composable
