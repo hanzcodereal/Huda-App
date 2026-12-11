@@ -73,177 +73,6 @@ import app.huda.util.localizedPrayerNameRes
 import kotlinx.coroutines.launch
 
 @Composable
-fun DailyDuaScreen(
-    settings: UserSettings,
-    spiritualState: SpiritualContentUiState,
-    onRefresh: () -> Unit,
-    bookmarkedIds: Set<String>,
-    onBack: () -> Unit,
-    onToggleBookmark: (String) -> Unit
-) {
-    OverlayShell(
-        title = androidx.compose.ui.res.stringResource(app.huda.R.string.daily_dua),
-        subtitle = if (spiritualState.isRemote) {
-            androidx.compose.ui.res.stringResource(app.huda.R.string.online_spiritual_collections)
-        } else {
-            androidx.compose.ui.res.stringResource(app.huda.R.string.offline_spiritual_collections)
-        },
-        onBack = onBack
-    ) {
-        spiritualState.hadithOfDay?.let { hadith ->
-            HadithCard(hadith = hadith, language = settings.appLanguage)
-        }
-        if (spiritualState.errorMessage != null) {
-            SanctuaryCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                Text(
-                    text = spiritualState.errorMessage,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = androidx.compose.ui.res.stringResource(app.huda.R.string.refresh_content),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable(onClick = onRefresh)
-                )
-            }
-        }
-        if (spiritualState.sourceLabel.isNotBlank()) {
-            Text(
-                text = androidx.compose.ui.res.stringResource(app.huda.R.string.source) + " | " + spiritualState.sourceLabel.uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        spiritualState.duas
-            .groupBy { it.category }
-            .entries
-            .forEach { entry ->
-                val category = entry.key
-                val duas = entry.value
-                Text(
-                    text = category.uppercase(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                duas.forEach { dua ->
-                    DuaCard(
-                        dua = dua,
-                        isBookmarked = bookmarkedIds.contains(dua.id),
-                        onToggleBookmark = { onToggleBookmark(dua.id) }
-                    )
-                }
-            }
-        if (spiritualState.hadithCategories.isNotEmpty()) {
-            Text(
-                text = androidx.compose.ui.res.stringResource(app.huda.R.string.hadith_categories),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            spiritualState.hadithCategories.forEach { (category, items) ->
-                SanctuaryCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    Text(
-                        text = category,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    items.take(3).forEach { hadith ->
-                        Text(
-                            text = "- ${hadith.text}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = listOf(hadith.collection, hadith.reference, hadith.sourceLabel)
-                                .filter { it.isNotBlank() }
-                                .joinToString(" | "),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HadithCard(hadith: HadithEntry, language: AppLanguage) {
-    SanctuaryCard {
-        Text(
-            text = androidx.compose.ui.res.stringResource(app.huda.R.string.hadith_of_the_day),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = hadith.title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = hadith.text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Text(
-            text = listOf(
-                hadith.category,
-                hadith.collection,
-                hadith.reference,
-                hadith.narrator,
-                hadith.sourceLabel
-            ).filter { it.isNotBlank() }.joinToString(" | "),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
-@Composable
-private fun DuaCard(
-    dua: DailyDua,
-    isBookmarked: Boolean,
-    onToggleBookmark: () -> Unit
-) {
-    SanctuaryCard {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = dua.title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            IconButton(onClick = onToggleBookmark) {
-                Icon(
-                    imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                    contentDescription = "Bookmark"
-                )
-            }
-        }
-        ArabicVerseText(text = dua.arabic, fontSize = 24)
-        Text(
-            text = dua.transliteration,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = dua.translation,
-            style = MaterialTheme.typography.bodyMedium
-        )
-        if (dua.sourceLabel.isNotBlank()) {
-            Text(
-                text = dua.sourceLabel,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-@Composable
 fun TafsirScreen(
     surah: Surah,
     ayat: Ayat,
@@ -502,7 +331,7 @@ fun AdhanSettingsScreen(
             )
             Text(
                 text = if (settings.nextScheduledPrayer.isNotBlank() && settings.nextScheduledAt.isNotBlank()) {
-                    androidx.compose.ui.res.stringResource(app.huda.R.string.next_localizedprayername_settings_nextsc)
+                    androidx.compose.ui.res.stringResource(app.huda.R.string.next_localizedprayername_settings_nextsc, localizedPrayerNameRes(settings.nextScheduledPrayer)?.let { androidx.compose.ui.res.stringResource(it) } ?: settings.nextScheduledPrayer, settings.nextScheduledAt)
                 } else {
                     androidx.compose.ui.res.stringResource(app.huda.R.string.there_is_no_saved_upcoming_alarm_yet_try)
                 },
@@ -511,7 +340,7 @@ fun AdhanSettingsScreen(
             )
             Text(
                 text = if (settings.lastAdhanPrayer.isNotBlank()) {
-                    androidx.compose.ui.res.stringResource(app.huda.R.string.latest_localizedprayername_settings_last)
+                    androidx.compose.ui.res.stringResource(app.huda.R.string.latest_localizedprayername_settings_last, localizedPrayerNameRes(settings.lastAdhanPrayer)?.let { androidx.compose.ui.res.stringResource(it) } ?: settings.lastAdhanPrayer, settings.lastAdhanAt)
                 } else {
                     androidx.compose.ui.res.stringResource(app.huda.R.string.there_is_no_adhan_history_yet_use_the_ma)
                 },
@@ -584,7 +413,7 @@ fun AdhanSettingsScreen(
                 title = androidx.compose.ui.res.stringResource(app.huda.R.string.alarm_volume),
                 ready = readiness.alarmVolumeLevel > 0,
                 message = if (readiness.alarmVolumeLevel > 0) {
-                    androidx.compose.ui.res.stringResource(app.huda.R.string.current_alarm_level_readiness_alarmvolum)
+                    androidx.compose.ui.res.stringResource(app.huda.R.string.current_alarm_level_readiness_alarmvolum, readiness.alarmVolumeLevel.toString())
                 } else {
                     androidx.compose.ui.res.stringResource(app.huda.R.string.alarm_volume_is_0_so_the_adhan_sound_wil)
                 }
@@ -753,7 +582,9 @@ fun LocationSettingsScreen(
     fun CityPreset.isFavoriteLocation(): Boolean =
         displayName in settings.favoriteLocationNames || name in settings.favoriteLocationNames
 
-    val msgLocationUpdated = androidx.compose.ui.res.stringResource(app.huda.R.string.active_location_was_updated_to_result_lo)
+    val msgLocationUpdated: (String) -> String = { label ->
+        context.getString(app.huda.R.string.active_location_was_updated_to_result_lo, label)
+    }
     val msgLocationDenied = androidx.compose.ui.res.stringResource(app.huda.R.string.location_permission_was_denied_enable_gp)
     val msgAutoGpsOff = androidx.compose.ui.res.stringResource(app.huda.R.string.auto_gps_mode_was_turned_off)
 
@@ -768,7 +599,7 @@ fun LocationSettingsScreen(
                         longitude = result.location.longitude,
                         automatic = markAuto
                     )
-                    locationStatus = msgLocationUpdated
+                    locationStatus = msgLocationUpdated(result.location.label)
                 }
 
                 is DeviceLocationResult.Error -> {
@@ -868,8 +699,8 @@ fun LocationSettingsScreen(
                 singleLine = true,
                 placeholder = { Text(androidx.compose.ui.res.stringResource(app.huda.R.string.search_province_city_or_regency)) }
             )
-            val locationSavedMsg = androidx.compose.ui.res.stringResource(app.huda.R.string.city_displayname_is_now_used_for_prayer)
             filteredCities.take(if (normalizedQuery.isBlank()) 24 else 40).forEach { city ->
+                val locationSavedMsg = androidx.compose.ui.res.stringResource(app.huda.R.string.city_displayname_is_now_used_for_prayer, city.displayName)
                 LocationSelectionRow(
                     appLanguage = settings.appLanguage,
                     city = city,
@@ -898,7 +729,7 @@ fun LocationSettingsScreen(
                     title = androidx.compose.ui.res.stringResource(app.huda.R.string.favorite_locations)
                 )
                 favoriteCities.forEach { city ->
-                    val locationSavedMsgFav = androidx.compose.ui.res.stringResource(app.huda.R.string.city_displayname_is_now_used_for_prayer)
+                    val locationSavedMsgFav = androidx.compose.ui.res.stringResource(app.huda.R.string.city_displayname_is_now_used_for_prayer, city.displayName)
                     LocationSelectionRow(
                         appLanguage = settings.appLanguage,
                         city = city,
@@ -936,7 +767,7 @@ fun LocationSettingsScreen(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 app.huda.domain.model.AsrMadhhab.entries.forEach { madhhab ->
                     ChoiceChip(
-                        label = androidx.compose.ui.res.stringResource(app.huda.R.string.asr_madhhab_label),
+                        label = madhhab.label,
                         selected = settings.asrMadhhab == madhhab,
                         onClick = { viewModel.setAsrMadhhab(madhhab) }
                     )
