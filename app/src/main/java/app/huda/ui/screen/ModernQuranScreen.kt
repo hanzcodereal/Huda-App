@@ -750,7 +750,7 @@ private fun AudioDownloadOptionsDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 DownloadOptionRow(
-                    label = androidx.compose.ui.res.stringResource(app.huda.R.string.active_reciter_only_selectedreciter_titl),
+                    label = androidx.compose.ui.res.stringResource(app.huda.R.string.active_reciter_only_selectedreciter_titl, selectedReciter.title),
                     selected = mode == AudioDownloadMode.SELECTED_RECITER_ONLY,
                     onClick = { onModeChange(AudioDownloadMode.SELECTED_RECITER_ONLY) }
                 )
