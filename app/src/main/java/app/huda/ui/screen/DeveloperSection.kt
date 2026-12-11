@@ -15,7 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -88,13 +88,11 @@ fun DeveloperSection() {
                 DeveloperLinkRow(
                     icon = Icons.Rounded.Send,
                     title = stringResource(R.string.developer_telegram),
-                    value = "@hanzdevoffc",
                     onClick = { uriHandler.openUri(TELEGRAM_URL) }
                 )
                 DeveloperLinkRow(
-                    icon = Icons.Rounded.Favorite,
+                    icon = Icons.Rounded.Coffee,
                     title = stringResource(R.string.developer_support),
-                    value = "Saweria",
                     onClick = { uriHandler.openUri(SUPPORT_URL) }
                 )
             }
@@ -106,7 +104,6 @@ fun DeveloperSection() {
 private fun DeveloperLinkRow(
     icon: ImageVector,
     title: String,
-    value: String,
     onClick: () -> Unit
 ) {
     Row(
@@ -145,12 +142,6 @@ private fun DeveloperLinkRow(
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.width(8.dp))
             Icon(
                 imageVector = Icons.Rounded.ChevronRight,
                 contentDescription = null,
