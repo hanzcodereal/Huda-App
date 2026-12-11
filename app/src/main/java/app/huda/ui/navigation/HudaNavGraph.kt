@@ -8,7 +8,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.HistoryEdu
@@ -138,10 +141,21 @@ fun HudaNavGraph(
         Screen.Home::class.qualifiedName,
         Screen.Adhan::class.qualifiedName,
         Screen.Quran::class.qualifiedName,
+        Screen.Hadith::class.qualifiedName,
         Screen.Settings::class.qualifiedName
     )
 
-    Box(modifier = modifier.fillMaxSize()) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter
+    ) {
+    Box(
+        modifier = Modifier
+            .widthIn(max = 640.dp)
+            .fillMaxSize()
+            .statusBarsPadding()
+            .then(if (isTopLevelDestination) Modifier else Modifier.navigationBarsPadding())
+    ) {
         if (isTopLevelDestination) {
             UpdatePromptDialog(
                 updateState = appUpdateState,
@@ -296,18 +310,41 @@ fun HudaNavGraph(
                 )
             }
 
-            composable<Screen.DailyDua> {
-                DailyDuaScreen(
+            composable<Screen.Hadith> {
+                HadithDuaScreen(
                     settings = settingsState,
                     spiritualState = spiritualState,
+                    initialTab = 0,
                     onRefresh = { spiritualContentViewModel.refresh(appLanguage) },
                     bookmarkedIds = duaBookmarks,
-                    onBack = { navController.popBackStack() },
                     onToggleBookmark = { duaId ->
                         coroutineScope.launch {
                             preferencesDataStore.toggleDuaBookmark(duaId)
                         }
                     }
+                )
+            }
+
+            composable<Screen.DailyDua> {
+                HadithDuaScreen(
+                    settings = settingsState,
+                    spiritualState = spiritualState,
+                    initialTab = 1,
+                    onRefresh = { spiritualContentViewModel.refresh(appLanguage) },
+                    bookmarkedIds = duaBookmarks,
+                    onToggleBookmark = { duaId ->
+                        coroutineScope.launch {
+                            preferencesDataStore.toggleDuaBookmark(duaId)
+                        }
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable<Screen.Calendar> {
+                CalendarScreen(
+                    appLanguage = appLanguage,
+                    onBack = { navController.popBackStack() }
                 )
             }
 
@@ -411,7 +448,8 @@ fun HudaNavGraph(
                 playbackState = audioState,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(horizontal = 16.dp, vertical = 92.dp),
+                    .navigationBarsPadding()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 84.dp),
                 onTogglePlayback = togglePlayback,
                 onOpenPlayer = { navController.navigate(Screen.FullPlayer) },
                 onStop = { AudioService.stop(context) }
@@ -421,16 +459,18 @@ fun HudaNavGraph(
         if (isTopLevelDestination) {
             FloatingDock(
                 items = listOf(
-                    DockItem(if (appLanguage.isEnglish()) "Home" else "Beranda", Icons.Rounded.Home),
-                    DockItem("Adzan", Icons.Rounded.NotificationsActive),
-                    DockItem("Al-Qur'an", Icons.Rounded.MenuBook),
-                    DockItem(if (appLanguage.isEnglish()) "Settings" else "Pengaturan", Icons.Rounded.Settings)
+                    DockItem(androidx.compose.ui.res.stringResource(app.huda.R.string.tab_home), Icons.Rounded.Home),
+                    DockItem(androidx.compose.ui.res.stringResource(app.huda.R.string.tab_adhan), Icons.Rounded.NotificationsActive),
+                    DockItem(androidx.compose.ui.res.stringResource(app.huda.R.string.tab_quran), Icons.Rounded.MenuBook),
+                    DockItem(androidx.compose.ui.res.stringResource(app.huda.R.string.tab_hadith_short), Icons.Rounded.HistoryEdu),
+                    DockItem(androidx.compose.ui.res.stringResource(app.huda.R.string.tab_settings), Icons.Rounded.Settings)
                 ),
                 selectedIndex = when (currentRoute) {
                     Screen.Home::class.qualifiedName -> 0
                     Screen.Adhan::class.qualifiedName -> 1
                     Screen.Quran::class.qualifiedName -> 2
-                    Screen.Settings::class.qualifiedName -> 3
+                    Screen.Hadith::class.qualifiedName -> 3
+                    Screen.Settings::class.qualifiedName -> 4
                     else -> 0
                 },
                 modifier = Modifier
@@ -440,7 +480,8 @@ fun HudaNavGraph(
                         0 -> Screen.Home
                         1 -> Screen.Adhan
                         2 -> Screen.Quran
-                        3 -> Screen.Settings
+                        3 -> Screen.Hadith
+                        4 -> Screen.Settings
                         else -> Screen.Home
                     }
                     navController.navigate(destination) {
@@ -452,5 +493,5 @@ fun HudaNavGraph(
             )
         }
     }
+    }
 }
-
