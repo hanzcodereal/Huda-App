@@ -231,7 +231,7 @@ fun BookmarksScreen(
 
     OverlayShell(
         title = androidx.compose.ui.res.stringResource(app.huda.R.string.reading_history_bookmarks),
-        subtitle = androidx.compose.ui.res.stringResource(app.huda.R.string.bookmarks_size_saved_verses),
+        subtitle = androidx.compose.ui.res.stringResource(app.huda.R.string.bookmarks_size_saved_verses, bookmarks.size),
         onBack = onBack
     ) {
         val featured = entries.firstOrNull()
@@ -394,7 +394,7 @@ fun AudioManagementScreen(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = androidx.compose.ui.res.stringResource(app.huda.R.string.downloaded_size_surahs_stored_offline),
+                text = androidx.compose.ui.res.stringResource(app.huda.R.string.downloaded_size_surahs_stored_offline, downloaded.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -482,7 +482,11 @@ fun AudioManagementScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = androidx.compose.ui.res.stringResource(app.huda.R.string.surah_downloadedreciterids_size_com_sajd),
+                            text = if (surah.downloadedReciterIds.isEmpty()) {
+                                "${androidx.compose.ui.res.stringResource(app.huda.R.string.surah)} ${surah.number}"
+                            } else {
+                                androidx.compose.ui.res.stringResource(app.huda.R.string.surah_downloadedreciterids_size_com_sajd, surah.number, surah.downloadedReciterIds.size)
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -510,10 +514,10 @@ fun AudioManagementScreen(
                 }
                 MetadataChip(
                     text = when {
-                        state?.isDownloading == true -> androidx.compose.ui.res.stringResource(app.huda.R.string.downloading_state_progress)
+                        state?.isDownloading == true -> androidx.compose.ui.res.stringResource(app.huda.R.string.downloading_state_progress, state?.progress ?: 0)
                         surah.hasAnyDownloadedAudio() -> androidx.compose.ui.res.stringResource(app.huda.R.string.offline_audio_ready)
-                        settings.audioDownloadMode == AudioDownloadMode.SELECTED_RECITER_ONLY -> androidx.compose.ui.res.stringResource(app.huda.R.string.selected_reciter_formatstoragesize_estim)
-                        else -> androidx.compose.ui.res.stringResource(app.huda.R.string.all_reciters_formatstoragesize_estimated)
+                        settings.audioDownloadMode == AudioDownloadMode.SELECTED_RECITER_ONLY -> androidx.compose.ui.res.stringResource(app.huda.R.string.selected_reciter_formatstoragesize_estim, formatStorageSize(estimatedSize))
+                        else -> androidx.compose.ui.res.stringResource(app.huda.R.string.all_reciters_formatstoragesize_estimated, formatStorageSize(estimatedSize))
                     },
                     active = surah.hasAnyDownloadedAudio()
                 )
