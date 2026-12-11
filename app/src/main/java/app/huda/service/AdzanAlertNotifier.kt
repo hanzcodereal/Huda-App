@@ -75,7 +75,7 @@ object AdzanAlertNotifier {
             }
         }
 
-        val titleText = context.getString(app.huda.R.string.displayname_time_has_arrived).replace("$displayName", displayName)
+        val titleText = context.getString(app.huda.R.string.displayname_time_has_arrived, displayName)
         val notification = NotificationCompat.Builder(appContext, Constants.ADZAN_NOTIFICATION_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(titleText)
@@ -171,7 +171,7 @@ object AdzanAlertNotifier {
             }
         }
 
-        val titleText = context.getString(app.huda.R.string.displayname_time_has_arrived).replace("$displayName", displayName)
+        val titleText = context.getString(app.huda.R.string.displayname_time_has_arrived, displayName)
         val notification = NotificationCompat.Builder(appContext, Constants.ADZAN_ALERT_NOTIFICATION_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(titleText)
