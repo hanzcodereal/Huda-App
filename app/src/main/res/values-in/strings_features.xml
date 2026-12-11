@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_today">Hari ini</string>
+    <string name="calendar_previous_month">Bulan sebelumnya</string>
+    <string name="calendar_next_month">Bulan berikutnya</string>
+    <string name="calendar_events">Hari besar Islam mendatang</string>
+    <string name="calendar_days_left">%1$d hari lagi</string>
+    <string name="calendar_legend">Angka besar adalah tanggal Hijriyah dan angka kecil adalah tanggal Masehi.</string>
+    <string name="calendar_ramadan_day">Ramadhan hari ke-%1$d dari %2$d</string>
+    <string name="hadith_dua_title">Hadits dan doa</string>
+    <string name="hadith_tab">Hadits</string>
+    <string name="dua_tab">Doa</string>
+    <string name="hadith_empty_title">Belum ada hadits</string>
+    <string name="hadith_empty_message">Sambungkan internet lalu tekan segarkan untuk memuat hadits.</string>
+    <string name="dua_empty_title">Belum ada doa</string>
+    <string name="dua_empty_message">Tekan segarkan untuk memuat kumpulan doa.</string>
+    <string name="hadith_show_all">Lihat semua %1$d</string>
+    <string name="hadith_show_less">Tampilkan lebih sedikit</string>
+    <string name="refresh_action">Segarkan</string>
+    <string name="bookmark_action">Simpan</string>
+    <string name="tab_hadith_short">Hadits</string>
+</resources>
