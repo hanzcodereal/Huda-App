@@ -145,8 +145,6 @@ fun PermissionSetupScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
         ) {
             Row(
                 modifier = Modifier
@@ -381,8 +379,6 @@ fun HudaOnboardingScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
             Row(
