@@ -406,7 +406,7 @@ class AdzanService : Service() {
         )
 
         val displayName = displayPrayerName(prayerName)
-        val notifTitle = getString(app.huda.R.string.displayname_time_has_arrived).replace("$displayName", displayName)
+        val notifTitle = getString(app.huda.R.string.displayname_time_has_arrived, displayName)
 
         return NotificationCompat.Builder(this, Constants.ADZAN_NOTIFICATION_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
