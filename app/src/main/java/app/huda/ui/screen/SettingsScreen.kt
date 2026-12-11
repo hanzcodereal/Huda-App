@@ -45,10 +45,7 @@ fun SettingsScreen(
     val backupState by viewModel.backupState.collectAsStateWithLifecycle()
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding(),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, top = 12.dp, end = 20.dp, bottom = 132.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
@@ -544,7 +541,7 @@ private fun updateLabel(
     updateState: AppUpdateUiState
 ): String {
     return when {
-        updateState.hasUpdate -> androidx.compose.ui.res.stringResource(app.huda.R.string.version_updatestate_latestversionname)
+        updateState.hasUpdate -> androidx.compose.ui.res.stringResource(app.huda.R.string.version_updatestate_latestversionname, updateState.latestVersionName)
         updateState.lastCheckedAt.isBlank() -> androidx.compose.ui.res.stringResource(app.huda.R.string.manual_check)
         else -> androidx.compose.ui.res.stringResource(app.huda.R.string.up_to_date)
     }
