@@ -2,6 +2,8 @@ package app.huda.ui.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -372,73 +374,83 @@ fun FloatingDock(
     onSelect: (Int) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
+    val dockShape = RoundedCornerShape(32.dp)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 12.dp)
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         androidx.compose.material3.Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .shadow(
                     elevation = 8.dp,
-                    shape = CircleShape,
+                    shape = dockShape,
                     ambientColor = colors.primary.copy(alpha = 0.08f),
                     spotColor = colors.primary.copy(alpha = 0.12f)
                 )
                 .border(
                     width = 1.dp,
                     color = colors.outlineVariant.copy(alpha = 0.35f),
-                    shape = CircleShape
+                    shape = dockShape
                 ),
-            shape = CircleShape,
+            shape = dockShape,
             color = colors.surface
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceAround,
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 items.forEachIndexed { index, item ->
                     val selected = index == selectedIndex
-                    
+
                     val activeColor by animateColorAsState(
-                        targetValue = if (selected) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.6f),
+                        targetValue = if (selected) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.75f),
                         label = "activeColor"
                     )
-                    
+
                     val activeBgColor by animateColorAsState(
-                        targetValue = if (selected) colors.primary.copy(alpha = 0.08f) else Color.Transparent,
+                        targetValue = if (selected) colors.primary.copy(alpha = 0.10f) else Color.Transparent,
                         label = "activeBgColor"
                     )
 
-                    Row(
+                    Column(
                         modifier = Modifier
-                            .clip(CircleShape)
+                            .weight(1f)
+                            .clip(RoundedCornerShape(26.dp))
                             .background(activeBgColor)
-                            .clickable { onSelect(index) }
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            .selectable(
+                                selected = selected,
+                                role = androidx.compose.ui.semantics.Role.Tab,
+                                onClick = { onSelect(index) }
+                            )
+                            .padding(horizontal = 2.dp, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         Icon(
                             imageVector = item.icon,
-                            contentDescription = item.label,
+                            contentDescription = null,
                             tint = activeColor,
                             modifier = Modifier.size(22.dp)
                         )
-                        AnimatedVisibility(
-                            visible = selected
-                        ) {
-                            Text(
-                                text = item.label,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.primary
-                            )
-                        }
+                        Text(
+                            text = item.label,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 11.sp,
+                                lineHeight = 14.sp,
+                                letterSpacing = 0.sp
+                            ),
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            color = activeColor,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
                     }
                 }
             }
